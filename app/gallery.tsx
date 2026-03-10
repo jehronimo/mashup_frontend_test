@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Avatar from "boring-avatars";
 import {
   FaRegCircleXmark,
@@ -21,6 +21,23 @@ const Gallery = ({ users }: GalleryProps) => {
   const [usersList, setUsersList] = useState(users);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [sortField, setSortField] = useState<keyof User>();
+  const [sortDirection, setSortDirection] = useState<
+    "ascending" | "descending"
+  >();
+
+  useEffect(() => {
+    if (sortField && sortDirection) {
+      const mult = sortDirection === "ascending" ? 1 : -1;
+      setUsersList(
+        [...users].sort((a, b) => {
+          const aVal = sortField === "company" ? a.company.name : a[sortField];
+          const bVal = sortField === "company" ? b.company.name : b[sortField];
+          return aVal > bVal ? mult : -mult;
+        })
+      );
+    }
+  }, [sortField, sortDirection, users]);
 
   const handleModalOpen = (id: number) => {
     const user = usersList.find((item) => item.id === id) || null;
@@ -40,7 +57,10 @@ const Gallery = ({ users }: GalleryProps) => {
     <div className="user-gallery">
       <div className="heading">
         <h1 className="title">Users</h1>
-        <Controls />
+        <Controls
+          setSortDirection={setSortDirection}
+          setSortField={setSortField}
+        />
       </div>
       <div className="items">
         {usersList.map((user, index) => (
