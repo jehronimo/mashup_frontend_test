@@ -12,6 +12,7 @@ import {
 import Modal from "./modal";
 
 import { User } from "./types/user";
+import Image from "next/image";
 
 export type GalleryProps = {
   users: User[];
@@ -24,7 +25,7 @@ const Gallery = ({ users }: GalleryProps) => {
   const handleModalOpen = (id: number) => {
     const user = usersList.find((item) => item.id === id) || null;
 
-    if(user) {
+    if (user) {
       setSelectedUser(user);
       setIsModalOpen(true);
     }
@@ -46,12 +47,28 @@ const Gallery = ({ users }: GalleryProps) => {
             onClick={() => handleModalOpen(user.id)}
           >
             <div className="body">
-              <Avatar
-                size={96}
-                name={user.name}
-                variant="marble"
-                colors={["#92A1C6", "#146A7C", "#F0AB3D", "#C271B4", "#C20D90"]}
-              />
+              {user.image ? (
+                <Image
+                  src={user.image.download_url}
+                  alt={user.name}
+                  width={96}
+                  height={96}
+                  className="avatar"
+                />
+              ) : (
+                <Avatar
+                  size={96}
+                  name={user.name}
+                  variant="marble"
+                  colors={[
+                    "#92A1C6",
+                    "#146A7C",
+                    "#F0AB3D",
+                    "#C271B4",
+                    "#C20D90",
+                  ]}
+                />
+              )}
             </div>
             <div className="info">
               <div className="name">{user.name}</div>
@@ -75,18 +92,27 @@ const Gallery = ({ users }: GalleryProps) => {
               {selectedUser && (
                 <div className="user-info info">
                   <div className="avatar">
-                    <Avatar
-                      size={240}
-                      name={selectedUser.name}
-                      variant="marble"
-                      colors={[
-                        "#92A1C6",
-                        "#146A7C",
-                        "#F0AB3D",
-                        "#C271B4",
-                        "#C20D90",
-                      ]}
-                    />
+                    {selectedUser.image ? (
+                      <Image
+                        src={selectedUser.image.download_url}
+                        alt={selectedUser.name}
+                        width={240}
+                        height={240}
+                      />
+                    ) : (
+                      <Avatar
+                        size={240}
+                        name={selectedUser.name}
+                        variant="marble"
+                        colors={[
+                          "#92A1C6",
+                          "#146A7C",
+                          "#F0AB3D",
+                          "#C271B4",
+                          "#C20D90",
+                        ]}
+                      />
+                    )}
                   </div>
                   <div className="name">
                     {selectedUser.name} ({selectedUser.username})
