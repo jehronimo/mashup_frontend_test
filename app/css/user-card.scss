@@ -26,6 +26,10 @@
     flex-flow: column nowrap;
   }
 
+  > .body > .avatar {
+     border-radius: 50%;
+  }
+
   > .body + .info {
     margin-left: 16px;
   }

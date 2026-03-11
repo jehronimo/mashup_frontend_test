@@ -7,6 +7,13 @@ export type User = {
   phone: string;
   website: string;
   company: Company;
+  image?: Image;
+};
+
+export type Image = {
+  id: string;
+  url: string;
+  download_url: string;
 };
 
 export type Address = {
